@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4d36">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Smart Feed Formulator – مركّب العلائق الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4ee;--sf:#fff;--tx:#18281f;--mu:#5d6d63;--ac:#1f4d36;--ac2:#b9851c;--bd:#d5ddd2;--ok:#1f7a45;--er:#b3392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121b16;--sf:#1b2720;--tx:#e8efe9;--mu:#9bab9f;--ac:#6fc08f;--ac2:#e0b04a;--bd:#2f3f35;--ok:#6fd08f;--er:#ef8a7c}}
+:root[data-theme="dark"]{--bg:#121b16;--sf:#1b2720;--tx:#e8efe9;--mu:#9bab9f;--ac:#6fc08f;--ac2:#e0b04a;--bd:#2f3f35;--ok:#6fd08f;--er:#ef8a7c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tajawal,Tahoma,sans-serif;line-height:1.6;font-size:15px}
+.w{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:24px;font-weight:800;margin:6px 0 0;color:var(--ac)}
+.sub{color:var(--mu);margin:0 0 12px}
+nav{display:flex;gap:6px;margin:10px 0}
+nav button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:8px;font:inherit;font-weight:500;cursor:pointer}
+nav button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.c{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 2px}
+select,input{width:100%;padding:9px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);color:var(--tx);font:inherit}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{width:100%;margin-top:12px;padding:12px;border:0;border-radius:8px;background:var(--ac2);color:#1a1405;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.btn.s{background:var(--bg);color:var(--tx);border:1px solid var(--bd);width:auto;padding:8px 12px;font-size:14px;font-weight:500;margin:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th{color:var(--mu);font-weight:500;font-size:12px}
+td input{padding:5px;width:74px}
+.big{display:flex;gap:10px;margin-bottom:10px}.big div{flex:1;background:var(--bg);border-radius:8px;padding:10px}
+.big b{display:block;font-size:22px;color:var(--ac)}.big span{font-size:12px;color:var(--mu)}
+.ok{color:var(--ok)}.er{color:var(--er)}
+.note{font-size:12.5px;color:var(--mu);margin-top:8px}
+.hid{display:none}
+@media print{nav,.btn,.noprint{display:none!important}body{background:#fff;color:#000}.c{border-color:#999}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Smart Feed Formulator</h1>
+<p class="sub">مركّب العلائق الذكي – أقل تكلفة مع مراعاة الاحتياجات الغذائية</p>
+<nav class="noprint"><button id="t1" class="on" onclick="tab(1)">التركيب</button><button id="t2" onclick="tab(2)">المواد العلفية</button></nav>
+
+<section id="p1">
+<div class="c">
+<div class="g"><div><label>نوع الحيوان</label><select id="an" onchange="fillSt()"></select></div>
+<div><label>مرحلة الإنتاج</label><select id="st"></select></div>
+<div><label>الوزن (كغ)</label><input id="wt" type="number" inputmode="decimal" oninput="run()"></div>
+<div><label>العمر (أسابيع / أشهر)</label><input id="ag" oninput="run()"></div></div>
+<label>الهدف الإنتاجي / ملاحظات</label><input id="goal" oninput="run()" placeholder="مثال: تسمين، إنتاج حليب">
+<div id="req" class="note"></div>
+<button class="btn" onclick="run();$('out').scrollIntoView({behavior:'smooth'})">أعد الحساب</button>
+</div>
+<div id="out"></div>
+</section>
+
+<section id="p2" class="hid">
+<div class="c"><p class="note" style="margin-top:0">فعّل المواد المتوفرة لديك، وعدّل السعر (للطن بعملتك) وحدود النسبة % (أدنى وأقصى). لتثبيت نسبة معينة ضع نفس الرقم في الأدنى وفي عمود الأقصى المناسب للحيوان. الحدود الافتراضية مفتوحة (0–100) للمواد الأساسية ومقيّدة للإضافات والمعادن. الأسعار الافتراضية تقريبية فقط.</p>
+<div class="tw"><table id="ft"></table></div></div>
+<div class="c"><b>إضافة مادة جديدة</b>
+<div class="g"><div><label>الاسم</label><input id="n_n"></div><div><label>السعر / طن</label><input id="n_pr" type="number"></div>
+<div><label>بروتين %</label><input id="n_cp" type="number"></div><div><label>طاقة kcal/كغ</label><input id="n_me" type="number"></div>
+<div><label>ألياف %</label><input id="n_cf" type="number"></div><div><label>دهون %</label><input id="n_fat" type="number"></div>
+<div><label>كالسيوم %</label><input id="n_ca" type="number"></div><div><label>فوسفور %</label><input id="n_p" type="number"></div><div><label>لايسين %</label><input id="n_lys" type="number"></div><div><label>ميثيونين %</label><input id="n_met" type="number"></div><div><label>المجموعة</label><select id="n_g"></select></div></div>
+<button class="btn" onclick="addF()">إضافة</button>
+<button class="btn s" style="margin-top:10px" onclick="resetF()">استرجاع القائمة الافتراضية</button> <button class="btn s" style="margin-top:10px" onclick="resetLim()">استرجاع حدود النسب الافتراضية</button></div>
+</section>
+
+<p class="note">تعمل الصفحة دون إنترنت بعد فتحها، وتُحفظ تعديلاتك على جهازك. القيم الغذائية استرشادية على أساس المادة كما هي (As-fed)؛ راجع مختصاً قبل التطبيق العملي.</p>
+</div>
+
+<script>
+const NUT={cp:['البروتين الخام','%'],me:['الطاقة (ME)','kcal/كغ'],cf:['الألياف الخام','%'],ca:['الكالسيوم','%'],p:['الفوسفور','%'],fat:['الدهون','%'],lys:['اللايسين','%'],met:['الميثيونين','%']};
+const F0=[
+['الذرة الصفراء',8.5,3350,2.2,.02,.28,3.8,300,0,80,80],
+['الشعير',11.5,2700,5.5,.05,.35,1.8,280,0,20,60],
+['الدخن',11.5,3000,8,.03,.3,4,330,0,20,40],
+['النخالة',15.5,1700,10,.12,1,3.8,200,0,15,30],
+['كسب فول الصويا 44%',44,2400,6.5,.3,.65,1.5,520,0,45,35],
+['كسب القطن',41,2000,12,.2,1,1.5,380,0,10,25],
+['برسيم حجازي (دريس)',17,1000,26,1.4,.25,2,220,0,5,60],
+['مسحوق السمك',60,2900,1,5,2.8,8,1300,0,10,5],
+['زيت الصويا',0,8800,0,0,0,99,1100,0,6,3],
+['ليسين صناعي (L-Lysine HCl)',0,0,0,0,0,0,2500,0,.5,0],
+['ميثيونين صناعي (DL-Methionine)',0,0,0,0,0,0,4000,0,.4,0],
+['حجر الكلس',0,0,0,38,.02,0,60,0,12,3],
+['فوسفات ثنائي الكالسيوم',0,0,0,22,18,0,550,0,3,2],
+['ملح الطعام',0,0,0,.3,0,0,90,.1,.5,.5],
+['خلطة فيتامينات ومعادن',0,0,0,0,0,0,1800,.1,.5,.5],
+['المركز (بروتين)',0,0,0,0,0,0,1300000,0,10,10],
+['مضاد سموم',0,0,0,0,0,0,1480000,.2,.2,.2],
+['إنزيم',0,0,0,0,0,0,2680000,.1,.1,.1],
+['أحماض أمينية (خليط)',0,0,0,0,0,0,2400000,0,.5,0],
+['كسب بذرة القطن (شبه مقشور)',24.36,0,23.11,.43,.35,8.39,0,0,10,25,2722],
+['كسب فول سوداني',43.58,2739,9.72,.62,.56,7.96,0,0,25,30,2837],
+['كسب كركدي',37.95,2345,15.4,.72,.71,2.46,0,0,15,20,2428],
+['كسب عصفر (قرطم)',21.43,2560,21.54,.1,.13,5.76,0,0,15,25,2696],
+['كسب سمسم',41.57,2777,8.18,2.01,.93,12.7,0,0,20,25,2842],
+['كسب عباد الشمس',26.93,2844,18.85,.4,1.54,15.2,0,0,20,25,3057]
+];
+const AA={'الذرة الصفراء':[.25,.18],'الشعير':[.4,.18],'الدخن':[.25,.2],'النخالة':[.6,.2],'كسب فول الصويا 44%':[2.8,.62],'كسب القطن':[1.7,.55],'برسيم حجازي (دريس)':[.8,.25],'مسحوق السمك':[4.3,1.6],'ليسين صناعي (L-Lysine HCl)':[78,0],'ميثيونين صناعي (DL-Methionine)':[0,99]};
+const PR={'الذرة الصفراء':278352,'حجر الكلس':40000,'فوسفات ثنائي الكالسيوم':1000000,'ملح الطعام':137500,'خلطة فيتامينات ومعادن':2600000,'ليسين صناعي (L-Lysine HCl)':2400000,'ميثيونين صناعي (DL-Methionine)':5520000,'كسب بذرة القطن (شبه مقشور)':287500,'كسب فول سوداني':287500,'كسب كركدي':287500,'كسب عصفر (قرطم)':287500,'كسب سمسم':287500,'كسب عباد الشمس':287500};
+const GO=['طاقة','بروتين','أعلاف خشنة','مركز','أحماض أمينية','معادن','إضافات','أخرى'];
+const GG={'طاقة':['الذرة الصفراء','الشعير','الدخن','النخالة','زيت الصويا'],'بروتين':['كسب فول الصويا 44%','كسب القطن','مسحوق السمك','كسب بذرة القطن (شبه مقشور)','كسب فول سوداني','كسب كركدي','كسب عصفر (قرطم)','كسب سمسم','كسب عباد الشمس'],'أعلاف خشنة':['برسيم حجازي (دريس)'],'مركز':['المركز (بروتين)'],'أحماض أمينية':['ليسين صناعي (L-Lysine HCl)','ميثيونين صناعي (DL-Methionine)','أحماض أمينية (خليط)'],'معادن':['حجر الكلس','فوسفات ثنائي الكالسيوم','ملح الطعام'],'إضافات':['خلطة فيتامينات ومعادن','مضاد سموم','إنزيم']};
+const G={};Object.keys(GG).forEach(k=>GG[k].forEach(n=>G[n]=k));
+const CK=new Set(GG['بروتين'].slice(3));
+let GL={};try{GL=JSON.parse(localStorage.getItem('sff_gl')||'{}')}catch(e){}
+function setGL(g,i,v){GL[g]=GL[g]||[null,null];GL[g][i]=v===''?null:+v;try{localStorage.setItem('sff_gl',JSON.stringify(GL))}catch(e){}run()}
+function ghead(g){const v=i=>GL[g]&&GL[g][i]!=null?GL[g][i]:'';return `<tr><th colspan="16" style="background:var(--bg);color:var(--ac);font-size:13px">${g} &nbsp;|&nbsp; مجموع المجموعة %: من <input type="number" step="any" style="width:60px" value="${v(0)}" onchange="setGL('${g}',0,this.value)"> إلى <input type="number" step="any" style="width:60px" value="${v(1)}" onchange="setGL('${g}',1,this.value)"></th></tr>`}
+function grpRows(l){return GO.map(g=>{const m=l.filter(r=>r.o.f.grp==g).sort((a,b)=>b.p-a.p);if(!m.length)return'';const t=m.reduce((s,r)=>s+r.p,0);return `<tr><th colspan="4" style="color:var(--ac)">${g} — ${t.toFixed(2)}%</th></tr>`+m.map(r=>`<tr><td>${r.o.f.n}</td><td>${r.p.toFixed(2)}</td><td>${(r.p*10).toFixed(1)}</td><td>${(r.o.f.price*r.p/100).toFixed(1)}</td></tr>`).join('')}).join('')}
+const OP=new Set(['الذرة الصفراء','الشعير','الدخن','النخالة','كسب فول الصويا 44%','برسيم حجازي (دريس)','مسحوق السمك','الأمباز','المركز (بروتين)','كسب فول سوداني','كسب كركدي','كسب عصفر (قرطم)','كسب سمسم','كسب عباد الشمس']);
+const mk=a=>({n:a[0],cp:a[1],me:a[2],cf:a[3],ca:a[4],p:a[5],fat:a[6],price:PR[a[0]]||(a[7]<5000?a[7]*900:a[7]),min:a[8],max:OP.has(a[0])?100:a[9],maxR:OP.has(a[0])?100:a[10],lys:(AA[a[0]]||[0,0])[0],met:(AA[a[0]]||[0,0])[1],meR:a[11]||0,grp:G[a[0]]||'أخرى',on:(PR[a[0]]||a[7])>0||a[8]>0});
+const R=(n,cp,me,cf,ca,p,fat,lys,met)=>({n,r:{cp:[cp,null],me:[me,null],cf:cf||null,ca:ca||null,p:[p,null],fat:fat||null,lys:lys?[lys,null]:null,met:met?[met,null]:null}});
+const AN=[
+{n:'أبقار',g:'r',s:[R('حلوب عالية الإنتاج',17,2500,[10,22],[.7,1],.4),R('حلوب متوسطة',15,2400,[12,24],[.6,1],.35),R('جافة',12,1900,[15,30],[.4,1],.25),R('تسمين',13,2700,[7,15],[.4,.8],.3)]},
+{n:'أغنام',g:'r',s:[R('تسمين',14,2600,[8,16],[.5,.9],.25),R('أمهات حلوب',15,2500,[10,20],[.6,1],.3)]},
+{n:'ماعز',g:'r',s:[R('تسمين',14,2500,[8,18],[.5,.9],.25),R('حلوب',16,2500,[10,20],[.6,1],.3)]},
+{n:'إبل',g:'r',s:[R('صيانة / تسمين',12,2300,[10,22],[.4,.8],.25)]},
+{n:'دجاج لاحم',g:'n',s:[R('بادئ (0-10 يوم)',22,3000,[0,5],[.95,1.1],.45,[0,9],1.2,.5),R('نامي (11-24 يوم)',20,3100,[0,5],[.9,1],.4,[0,9],1.1,.45),R('ناهي (25+ يوم)',18,3200,[0,5],[.85,.95],.35,[0,9],1,.4)]},
+{n:'دجاج بياض',g:'n',s:[R('بياض إنتاج',16.5,2750,[0,6],[3.5,4.2],.35,null,.8,.38)]},
+{n:'بط',g:'n',s:[R('نامي',18,2900,[0,6],[.9,1.2],.4,null,.85,.38)]},
+{n:'ديك رومي',g:'n',s:[R('بادئ',26,2800,[0,5],[1.1,1.4],.6,null,1.6,.55),R('نامي',22,2900,[0,6],[1,1.3],.55,null,1.3,.48)]},
+{n:'خيول',g:'r',s:[R('صيانة',10,2200,[12,25],[.3,.6],.2),R('عمل / رياضة',12,2600,[8,20],[.4,.7],.25)]},
+{n:'أرانب',g:'r',s:[R('تسمين / نمو',16,2500,[12,16],[.5,1.2],.4,null,.65,.3),R('مرضعة',18,2500,[10,14],[1,1.4],.5,null,.8,.35)]},
+{n:'أسماك مياه عذبة (بلطي)',g:'n',s:[R('نمو',30,2900,[0,8],[.5,1.5],.6,null,1.5,.6)]}
+];
+let F=[],last=null;
+const $=i=>document.getElementById(i);
+function load(){try{const s=localStorage.getItem('sff_feeds5');if(s){F=JSON.parse(s);F.forEach(f=>{if(!f.grp)f.grp=G[f.n]||'أخرى';if(CK.has(f.n)&&!f.price){f.price=287500;f.on=true}});F=F.filter(f=>f.n!='الأمباز');return}}catch(e){}F=F0.map(mk)}
+function save(){try{localStorage.setItem('sff_feeds5',JSON.stringify(F))}catch(e){}run()}
+function tab(n){$('p1').classList.toggle('hid',n!=1);$('p2').classList.toggle('hid',n!=2);$('t1').classList.toggle('on',n==1);$('t2').classList.toggle('on',n==2)}
+function fillSt(){const a=AN[$('an').value];$('st').innerHTML=a.s.map((s,i)=>`<option value="${i}">${s.n}</option>`).join('');showReq();$('st').onchange=showReq}
+function showReq(){setTimeout(run,0);const s=AN[$('an').value].s[$('st').value].r;$('req').innerHTML='الاحتياجات: '+Object.keys(NUT).filter(k=>s[k]).map(k=>`${NUT[k][0]} ${rng(s[k])}`).join(' ، ')}
+function rng(r){return r[0]!=null&&r[1]!=null?`${r[0]}–${r[1]}`:r[0]!=null?`≥ ${r[0]}`:`≤ ${r[1]}`}
+function lp(c,rows){const n=c.length,m=rows.length;let ns=0,na=0;
+rows=rows.map(r=>{let{a,s,b}=r;if(b<0){a=a.map(v=>-v);b=-b;s=s=='<'?'>':s=='>'?'<':'='}return{a,s,b}});
+rows.forEach(r=>{if(r.s!='=')ns++;if(r.s!='<')na++});
+const N=n+ns+na,T=[],basis=[];let si=n,ai=n+ns;
+rows.forEach(r=>{const w=new Array(N+1).fill(0);r.a.forEach((v,j)=>w[j]=v);w[N]=r.b;
+if(r.s=='<'){w[si++]=1;basis.push(si-1)}else if(r.s=='>'){w[si++]=-1;w[ai++]=1;basis.push(ai-1)}else{w[ai++]=1;basis.push(ai-1)}T.push(w)});
+const cost=new Array(N).fill(0);c.forEach((v,j)=>cost[j]=v);for(let j=n+ns;j<N;j++)cost[j]=1e6;
+const z=cost.concat([0]);
+for(let i=0;i<m;i++){const cb=cost[basis[i]];for(let j=0;j<=N;j++)z[j]-=cb*T[i][j]}
+for(let it=0;it<8000;it++){let e=-1;for(let j=0;j<N;j++)if(z[j]<-1e-9){e=j;break}
+if(e<0)break;let l=-1,mn=Infinity;
+for(let i=0;i<m;i++)if(T[i][e]>1e-9){const q=T[i][N]/T[i][e];if(q<mn-1e-12){mn=q;l=i}}
+if(l<0)return null;const p=T[l][e];for(let j=0;j<=N;j++)T[l][j]/=p;
+for(let i=0;i<m;i++)if(i!=l){const f=T[i][e];if(f)for(let j=0;j<=N;j++)T[i][j]-=f*T[l][j]}
+const f=z[e];for(let j=0;j<=N;j++)z[j]-=f*T[l][j];basis[l]=e}
+const x=new Array(N).fill(0);basis.forEach((b,i)=>x[b]=T[i][N]);
+for(let j=n+ns;j<N;j++)if(x[j]>1e-6)return null;return x.slice(0,n)}
+function run(){const an=AN[$('an').value],stg=an.s[$('st').value],req=stg.r;
+const fs=F.filter(f=>f.on&&f.price>0).map(f=>({f,lo:f.min||0,hi:Math.min(an.g=='r'?f.maxR:f.max,100)}));
+const out=$('out');
+if(fs.some(o=>o.lo>o.hi)||fs.reduce((s,o)=>s+o.lo,0)>100||fs.reduce((s,o)=>s+o.hi,0)<100){out.innerHTML=bad('حدود النسب غير متوافقة: تأكد أن مجموع الحدود القصوى للمواد المفعّلة لا يقل عن 100%.');return}
+const n=fs.length,base=k=>fs.reduce((s,o)=>s+V(o.f,k,an.g)*o.lo,0),rows=[];
+rows.push({a:fs.map(()=>1),s:'=',b:100-fs.reduce((s,o)=>s+o.lo,0)});
+fs.forEach((o,j)=>{const a=new Array(n).fill(0);a[j]=1;rows.push({a,s:'<',b:o.hi-o.lo})});
+Object.keys(req).forEach(k=>{const r=req[k];if(!r)return;const a=fs.map(o=>V(o.f,k,an.g));
+if(r[0]!=null)rows.push({a,s:'>',b:100*r[0]-base(k)});if(r[1]!=null)rows.push({a,s:'<',b:100*r[1]-base(k)})});
+GO.forEach(g=>{const l=GL[g];if(!l)return;const a=fs.map(o=>o.f.grp==g?1:0),b0=fs.reduce((s,o)=>s+(o.f.grp==g?o.lo:0),0);if(l[0]!=null)rows.push({a,s:'>',b:l[0]-b0});if(l[1]!=null)rows.push({a,s:'<',b:l[1]-b0})});
+const y=lp(fs.map(o=>o.f.price),rows);
+if(!y){out.innerHTML=bad('لا توجد تركيبة تحقق الاحتياجات بالمواد المفعّلة. أضف مواد أخرى (مصدر بروتين أو طاقة أو معادن) أو ارفع الحدود القصوى من تبويب المواد العلفية.');return}
+const x=y.map((v,j)=>fs[j].lo+v),cost=fs.reduce((s,o,j)=>s+o.f.price*x[j]/100,0);
+last={x,fs};
+const rowsH=grpRows(fs.map((o,j)=>({o,p:x[j]})).filter(r=>r.p>.0005));
+const nutH=Object.keys(NUT).filter(k=>req[k]||k!='lys'&&k!='met').map(k=>{const v=fs.reduce((s,o,j)=>s+V(o.f,k,an.g)*x[j]/100,0),r=req[k],okk=!r||((r[0]==null||v>=r[0]-1e-6)&&(r[1]==null||v<=r[1]+1e-6));
+return`<tr><td>${NUT[k][0]}</td><td>${v.toFixed(k=='me'?0:2)} ${NUT[k][1]}</td><td>${r?rng(r):'—'}</td><td class="${okk?'ok':'er'}">${okk?'✓':'✗'}</td></tr>`}).join('');
+out.innerHTML=`<div class="c"><b>${an.n} – ${stg.n}</b><div class="note" style="margin:0 0 10px">${$('wt').value?'الوزن '+$('wt').value+' كغ · ':''}${$('ag').value?'العمر '+$('ag').value+' · ':''}${$('goal').value}</div>
+<div class="big"><div><b>${cost.toFixed(1)}</b><span>تكلفة الطن</span></div><div><b>${(cost/1000).toFixed(3)}</b><span>تكلفة الكغ</span></div></div>
+<div class="tw"><table><tr><th>المادة</th><th>النسبة %</th><th>كغ / طن</th><th>التكلفة / طن</th></tr>${rowsH}</table></div></div>
+<div class="c"><b>التحليل الغذائي النهائي</b><div class="tw"><table><tr><th>العنصر</th><th>المحقق</th><th>المطلوب</th><th></th></tr>${nutH}</table></div></div>
+<button class="btn s noprint" onclick="try{window.print()}catch(e){}">طباعة / حفظ PDF</button>`;
+}
+function bad(m){return`<div class="c er">${m}</div>`}
+const V=(f,k,g)=>k=='me'&&g=='r'&&f.meR?f.meR:f[k];
+function ed(i,k){return `<td><input type="number" step="any" value="${F[i][k]}" onchange="F[${i}].${k}=+this.value;save()"></td>`}
+function renderF(){$('ft').innerHTML='<tr><th>✓</th><th>المادة</th><th>سعر/طن</th><th>أدنى %</th><th>أقصى % (أحادية المعدة)</th><th>أقصى % (مجترات)</th><th>بروتين</th><th>طاقة</th><th>ألياف</th><th>Ca</th><th>P</th><th>Lys</th><th>Met</th><th>دهون</th><th>طاقة (مجترات)</th><th></th></tr>'+
+GO.map(g=>!F.some(f=>f.grp==g)?'':ghead(g)+F.map((f,i)=>f.grp!=g?'':`<tr><td><input type="checkbox" style="width:auto" ${f.on?'checked':''} onchange="F[${i}].on=this.checked;save()"></td><td>${f.n}</td>
+<td><input type="number" value="${f.price}" onchange="F[${i}].price=+this.value;save()"></td>${ed(i,'min')}
+<td><input type="number" value="${f.max}" onchange="F[${i}].max=+this.value;save()"></td>
+<td><input type="number" value="${f.maxR}" onchange="F[${i}].maxR=+this.value;save()"></td>
+${ed(i,'cp')}${ed(i,'me')}${ed(i,'cf')}${ed(i,'ca')}${ed(i,'p')}${ed(i,'lys')}${ed(i,'met')}${ed(i,'fat')}${ed(i,'meR')}<td><button class="btn s" onclick="F.splice(${i},1);save();renderF()">حذف</button></td></tr>`).join('')).join('')}
+function addF(){const g=i=>+$(i).value||0;if(!$('n_n').value.trim())return;
+F.push({n:$('n_n').value.trim(),cp:g('n_cp'),me:g('n_me'),cf:g('n_cf'),ca:g('n_ca'),p:g('n_p'),fat:g('n_fat'),lys:g('n_lys'),met:g('n_met'),grp:$('n_g').value,price:g('n_pr'),min:0,max:100,maxR:100,on:true});
+['n_n','n_pr','n_cp','n_me','n_cf','n_fat','n_ca','n_p','n_lys','n_met'].forEach(i=>$(i).value='');save();renderF()}
+function resetLim(){F.forEach(f=>{const r=F0.find(a=>a[0]==f.n);const d=r?mk(r):{min:0,max:100,maxR:100};f.min=d.min;f.max=d.max;f.maxR=d.maxR});save();renderF()}
+function resetF(){F=F0.map(mk);save();renderF()}
+load();$('n_g').innerHTML=GO.map(g=>`<option>${g}</option>`).join('');$('an').innerHTML=AN.map((a,i)=>`<option value="${i}">${a.n}</option>`).join('');fillSt();renderF();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
